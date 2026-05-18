@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroSmart - Finca La Esperanza</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="encabezado__contenido">
+      <p class="etiqueta">Vereda El Progreso</p>
+      <h1>AgroSmart: Registro de produccion rural</h1>
+      <p>Control diario de leche, maiz y lluvia para la Finca La Esperanza.</p>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="tarjeta principal" aria-labelledby="titulo-registro">
+      <div class="seccion-titulo">
+        <div>
+          <p class="sobrelinea">Nuevo registro</p>
+          <h2 id="titulo-registro">Produccion diaria</h2>
+        </div>
+        <span class="estado-app" id="estado-app">Listo para registrar</span>
+      </div>
+
+      <form id="form-registro" novalidate>
+        <div class="campos-formulario">
+          <div class="campo">
+            <label for="fecha">Fecha o dia</label>
+            <input id="fecha" name="fecha" type="text" placeholder="Ejemplo: Lunes" autocomplete="off" required>
+          </div>
+
+          <div class="campo">
+            <label for="litros-leche">Litros de leche</label>
+            <input id="litros-leche" name="litros-leche" type="number" min="0" step="0.01" placeholder="Ejemplo: 36" required>
+          </div>
+
+          <div class="campo">
+            <label for="kilos-maiz">Kilos de maiz</label>
+            <input id="kilos-maiz" name="kilos-maiz" type="number" min="0" step="0.01" placeholder="Ejemplo: 90" required>
+          </div>
+
+          <div class="campo">
+            <label for="lluvia-mm">Lluvia en mm</label>
+            <input id="lluvia-mm" name="lluvia-mm" type="number" min="0" step="0.01" placeholder="Ejemplo: 4" required>
+          </div>
+
+          <div class="campo campo--ancho">
+            <label for="observacion">Observacion</label>
+            <textarea id="observacion" name="observacion" placeholder="Ejemplo: dia estable, lluvia fuerte, baja produccion"></textarea>
+          </div>
+        </div>
+
+        <div id="mensajes-validacion" class="mensaje" role="status" aria-live="polite"></div>
+
+        <div class="acciones">
+          <button class="boton boton--principal" id="btn-registrar" type="submit">Registrar dato</button>
+          <button class="boton boton--secundario" id="btn-datos-prueba" type="button">Cargar datos de prueba</button>
+          <button class="boton boton--peligro" id="btn-limpiar" type="button">Limpiar registros</button>
+          <button class="boton boton--neutro" id="btn-exportar" type="button">Exportar resumen</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="titulo-resumen">
+      <div class="seccion-titulo">
+        <div>
+          <p class="sobrelinea">Resumen</p>
+          <h2 id="titulo-resumen">Estado de la semana</h2>
+        </div>
+      </div>
+
+      <div class="indicadores" aria-label="Indicadores de produccion">
+        <article>
+          <span>Total leche</span>
+          <strong id="total-leche">0 L</strong>
+        </article>
+        <article>
+          <span>Promedio leche</span>
+          <strong id="promedio-leche">0 L</strong>
+        </article>
+        <article>
+          <span>Total maiz</span>
+          <strong id="total-maiz">0 kg</strong>
+        </article>
+        <article>
+          <span>Promedio maiz</span>
+          <strong id="promedio-maiz">0 kg</strong>
+        </article>
+        <article>
+          <span>Total lluvia</span>
+          <strong id="total-lluvia">0 mm</strong>
+        </article>
+        <article>
+          <span>Dias registrados</span>
+          <strong id="dias-registrados">0</strong>
+        </article>
+      </div>
+
+      <p id="resultado-resumen" class="resultado estado-vacio">Aun no hay registros.</p>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="titulo-alertas">
+      <div class="seccion-titulo">
+        <div>
+          <p class="sobrelinea">Alertas</p>
+          <h2 id="titulo-alertas">Recomendaciones</h2>
+        </div>
+      </div>
+      <div id="panel-alertas" class="panel-alertas" aria-live="polite"></div>
+    </section>
+
+    <section class="tarjeta tarjeta--ancha" aria-labelledby="titulo-tabla">
+      <div class="seccion-titulo">
+        <div>
+          <p class="sobrelinea">Historial</p>
+          <h2 id="titulo-tabla">Registros ingresados</h2>
+        </div>
+      </div>
+
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Dia</th>
+              <th scope="col">Leche</th>
+              <th scope="col">Maiz</th>
+              <th scope="col">Lluvia</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Observacion</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-registros"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="tarjeta tarjeta--ancha" aria-labelledby="titulo-grafico">
+      <div class="seccion-titulo">
+        <div>
+          <p class="sobrelinea">Comparacion</p>
+          <h2 id="titulo-grafico">Leche por dia</h2>
+        </div>
+      </div>
+      <div id="grafico-leche" class="grafico" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Actividad de depuracion inicial - Unidad 2</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
